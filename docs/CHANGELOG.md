@@ -1,5 +1,25 @@
 # Change log
 
+## First fresh-project adoption — 2026-12-01
+
+- Adopted the harness in a new iOS project (RTFM Player Remote) and applied its
+  findings:
+  - `git:status` now reports a brand-new repository instead of failing: with no
+    Git remote it reads local state only (`repository: null`, blocker
+    `no_remote`), and a branch without commits reports `head: ""` (blocker
+    `no_commits`). With a remote, GitHub read failures still mean readiness is
+    unknown.
+  - Added `templates/project/.github/workflows/ci.yml` (starter `validate` job;
+    notes on hosted versus self-hosted runners) and
+    `templates/project/scripts/check_file_sizes.py` (portable, standard library).
+  - The harness now enforces its own 300-line rule (`npm run check:sizes`, in CI).
+  - `docs/INSTALLATION.md`: projects that don't use Node, new repositories, size
+    rule, products spanning repositories, the build-log opt-in, and choosing a CI
+    runner.
+- Tests: 43 passed (new: local-only status for no remote, no commits and both;
+  GitHub errors still fail closed; size-check pass, warn, fail and skip cases). The
+  new status tests fail against the previous helpers.
+
 ## Main branch protection — 2026-11-23
 
 - With explicit owner approval, created active GitHub ruleset `Protect main`

@@ -1,0 +1,43 @@
+# Starter CI: customize before adoption. Keep the job name in sync with
+# `requiredJobs` in .git-workflow.json, and the file name with `workflow`.
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+# A newer push to a pull request cancels the run it replaces; runs on main finish.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    # Choosing where this runs (see docs/INSTALLATION.md, "CI runner"):
+    # - ubuntu-latest: GitHub-hosted. Free for public repositories; private
+    #   repositories spend the account's monthly minutes (macOS minutes count
+    #   10 times).
+    # - A self-hosted runner, for example [self-hosted, macOS, ARM64, my-label]:
+    #   no hosted minutes. Private repositories only, and jobs without
+    #   production secrets. Jobs wait while the machine sleeps. Declare custom
+    #   labels in .github/actionlint.yaml if the project runs actionlint.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Source size rules
+        run: python3 scripts/check_file_sizes.py
+      - name: Whitespace errors
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git diff --check "origin/${{ github.base_ref }}...HEAD"
+          else
+            git show --check --format= HEAD
+          fi
+      # Add the project's own checks here (tests, typecheck, build). Install
+      # only what each run needs, and prefer caching to reinstalling tools.

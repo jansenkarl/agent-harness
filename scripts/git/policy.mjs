@@ -22,6 +22,8 @@ export function evaluate(report, policy) {
   if (policy.publicationHold.active) publication.push("publication_hold");
   if (!report.branch || report.branch === policy.baseBranch) publication.push("task_branch_required");
   if (report.dirty) publication.push("uncommitted_changes");
+  if (!report.head) publication.push("no_commits");
+  if (report.repository === null) publication.push("no_remote");
   if (report.pr && (report.pr.baseRefName !== policy.baseBranch || report.pr.isCrossRepository ||
       report.pr.headRefName !== report.branch)) publication.push("pr_scope_mismatch");
   const merge = [...publication];

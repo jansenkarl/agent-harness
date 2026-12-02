@@ -8,8 +8,11 @@
 - [x] Instruction-maintenance skill with preservation/scope/conflict checks.
 - [x] Code-review skill focused on correctness, economy and meaningful tests.
 - [ ] Broader skill adoption/trigger validation and owner feedback.
-- [ ] Reconcile advisory size rules with executable coverage; add portable checks.
-- [ ] Exercise adoption in a fresh project and record improvements.
+- [x] Reconcile advisory size rules with executable coverage; add portable checks
+      (`templates/project/scripts/check_file_sizes.py`, also run on the harness).
+- [x] Exercise adoption in a fresh project and record improvements (RTFM Player
+      Remote, 2026-12-01): local-only Git status, CI template, installation notes.
+- [ ] Report how far a branch is behind `origin/<baseBranch>` in `git:status`.
 - [ ] Consider an installer or hooks only after observing repeated manual friction.
 
 Do not add an orchestration framework merely to make the directory look complete.

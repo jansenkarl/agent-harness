@@ -16,22 +16,37 @@ export function localState(run) {
   const branch = run("git", ["branch", "--show-current"]).trim();
   return {
     branch,
-    head: run("git", ["rev-parse", "HEAD"]).trim(),
+    head: branch ? branchHead(run, branch) : run("git", ["rev-parse", "HEAD"]).trim(),
     dirty: run("git", ["status", "--porcelain=v1", "-z", "--untracked-files=all"]),
     upstream: branch ? run("git", ["for-each-ref", "--format=%(upstream:short)",
       `refs/heads/${branch}`]).trim() : "",
+    remotes: run("git", ["remote"]).trim().split("\n").filter(Boolean),
   };
+}
+
+// A new repository's branch has no commit yet, so its ref is absent and head is "".
+// for-each-ref also matches refs below the pattern, so keep only the exact ref.
+function branchHead(run, branch) {
+  const ref = `refs/heads/${branch}`;
+  const line = run("git", ["for-each-ref", "--format=%(refname) %(objectname)", ref])
+    .split("\n").find((item) => item.startsWith(`${ref} `));
+  return line ? line.slice(ref.length + 1).trim() : "";
 }
 
 export function inspect(run = command, readPolicy = loadPolicy) {
   const root = run("git", ["rev-parse", "--show-toplevel"]).trim();
   const policy = readPolicy(root);
   const json = (args) => JSON.parse(run("gh", args));
-  const repository = json(["repo", "view", "--json", "nameWithOwner"]).nameWithOwner;
-  if (repository !== policy.repository) throw new Error("Repository does not match .git-workflow.json.");
   const local = localState(run);
+  // No Git remote yet (a fresh project): report local state only, without asking GitHub.
+  // With a remote, any GitHub read failure still makes readiness unknown.
+  const repository = local.remotes.length
+    ? json(["repo", "view", "--json", "nameWithOwner"]).nameWithOwner : null;
+  if (repository !== null && repository !== policy.repository) {
+    throw new Error("Repository does not match .git-workflow.json.");
+  }
   const report = { ...local, repository, hold: policy.publicationHold, pr: null, run: null, jobs: [] };
-  if (local.branch) {
+  if (repository && local.branch) {
     const prs = json(["pr", "list", "--repo", repository, "--head", local.branch,
       "--state", "open", "--limit", "100", "--json", "number"]);
     if (!Array.isArray(prs) || prs.length > 1) throw new Error("Ambiguous PR selection.");

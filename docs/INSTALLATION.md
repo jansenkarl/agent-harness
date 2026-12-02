@@ -35,8 +35,43 @@ notes. Later updates should be reviewed diffs, not silently changing symlink tar
    Helpers use only Node built-ins, Git and `gh`; Vitest is only needed for tests.
 5. Confirm actual repository name, integration branch, workflow filename and job
    names in `.git-workflow.json`. The template starts held until owner confirmation.
+   `templates/project/.github/workflows/ci.yml` is a starter `validate` job (size
+   and whitespace checks); add the project's own checks to it.
 6. Run local status and focused tests. Record the adopted harness commit. Keep
    production permissions, source-size checks and CI timing project-specific.
+
+### Notes from the first fresh-project adoption
+
+- **Projects that don't use Node:** add a tooling-only `package.json` that holds
+  just the `git:*` scripts (no dependencies), or call
+  `node scripts/git/workflow.mjs status` directly. The helpers need Node.js 22+.
+- **A brand-new repository:** `git:status` reports local state with blockers
+  `no_remote` (no Git remote yet; GitHub is not queried) and `no_commits`. Once a
+  remote exists, GitHub read failures still mean readiness is unknown.
+- **Size rule:** copy `templates/project/scripts/check_file_sizes.py` and set its
+  limits and `--ext` list in the CI step. Without it the rule is advisory only.
+- **Products that span repositories:** record the boundary in `.clinerules` (see
+  the template) and list cross-repository follow-ups in the project's roadmap.
+- **Build log:** adopting the template's `docs/BUILD_LOG.md` opts the project into
+  keeping one. Leave it out if the project records history elsewhere.
+
+### CI runner
+
+GitHub-hosted runners are simplest and are free for public repositories. For
+private repositories they spend the account's monthly minutes, and macOS minutes
+count ten times. A self-hosted runner on the owner's machine avoids that cost:
+
+- Use it only for **private** repositories. On a public repository, anyone's pull
+  request could run code on the machine.
+- Use it only for jobs **without production secrets**. Keep deploys, backups,
+  monitors and anything scheduled on hosted runners: they must run while the
+  machine sleeps.
+- Personal GitHub accounts register a runner **per repository**: install one
+  runner directory and service for each repository that uses it. Organizations can
+  share one runner across repositories.
+- Verify the runner download's published SHA-256, give it a project label, use
+  that label in `runs-on`, and declare the label in `.github/actionlint.yaml` if the
+  project runs actionlint. Jobs queue while the machine is asleep or off.
 
 ## Verify loading
 

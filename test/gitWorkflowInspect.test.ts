@@ -23,9 +23,13 @@ function fixture(change = "") {
     if (program === "git") {
       if (text === "rev-parse --show-toplevel") return "/synthetic";
       if (text === "branch --show-current") return "feature/task\n";
-      if (text === "rev-parse HEAD") return change === "local-head" && headReads++ > 0 ? "b".repeat(40) : sha;
+      if (text === "for-each-ref --format=%(refname) %(objectname) refs/heads/feature/task") {
+        const head = change === "local-head" && headReads++ > 0 ? "b".repeat(40) : sha;
+        return `refs/heads/feature/task/nested ${"d".repeat(40)}\nrefs/heads/feature/task ${head}\n`;
+      }
       if (args[0] === "status") return "";
       if (args[0] === "for-each-ref") return "origin/feature/task\n";
+      if (text === "remote") return change === "no-remote" ? "" : "origin\n";
     }
     if (program === "gh") {
       if (change === "api-error") throw new Error("API unavailable");
@@ -54,7 +58,7 @@ describe("Git workflow evidence collection", () => {
     expect(inspect(execute, () => policy)).toMatchObject({ mergeReady: true, pr: { number: 7 } });
     expect(calls.filter((call) => call[0] === "gh" && call[1] === "api" && call.includes("--paginate"))).toHaveLength(2);
     expect(calls.every((call) => call[0] === "git"
-      ? ["rev-parse", "branch", "status", "for-each-ref"].includes(call[1])
+      ? ["rev-parse", "branch", "status", "for-each-ref", "remote"].includes(call[1])
       : ["repo", "pr", "api"].includes(call[1]))).toBe(true);
   });
 
@@ -65,6 +69,18 @@ describe("Git workflow evidence collection", () => {
 
   it.each(["api-error", "local-head", "remote-head", "rerun"])("fails closed on %s", (change) => {
     expect(() => inspect(fixture(change).execute, () => policy)).toThrow();
+  });
+
+  it("reports local state only, without GitHub reads, when there is no remote", () => {
+    const { execute, calls } = fixture("no-remote");
+    expect(inspect(execute, () => policy)).toMatchObject({ repository: null, remotes: [],
+      pr: null, publicationReady: false, mergeReady: false });
+    expect(inspect(execute, () => policy).publicationBlockers).toContain("no_remote");
+    expect(calls.some((call) => call[0] === "gh")).toBe(false);
+  });
+
+  it("still fails closed on a GitHub error when a remote exists", () => {
+    expect(() => inspect(fixture("api-error").execute, () => policy)).toThrow();
   });
 
   it("detects policy changes during inspection", () => {

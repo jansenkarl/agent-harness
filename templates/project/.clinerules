@@ -2,7 +2,10 @@
 
 - Read `.context.md`, then `docs/GIT_WORKFLOW.md` at task startup.
 - Record this project's architecture boundaries, source-size policy and validation
-  commands here. Distinguish advisory targets from executable checks.
+  commands here. Distinguish advisory targets from executable checks
+  (`scripts/check_file_sizes.py` makes the size rule executable).
+- If the product spans repositories, name the other repository and what it owns,
+  and state that a task here never edits it; record needs there as follow-ups.
 - Keep changes scoped; preserve unrelated edits; test relevant behavior and failure
   modes. Run the project's documented checks before reporting completion.
 - Use the shared Git lifecycle; respect explicit publication holds and require

@@ -8,7 +8,7 @@ const roots: string[] = [];
 const script = join(process.cwd(), "scripts/git/workflow.mjs");
 afterEach(() => { for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true }); });
 
-function workspace(hold: boolean) {
+function workspace(hold: boolean, { remote = true, commit = true } = {}) {
   const root = mkdtempSync(join(tmpdir(), "git-workflow-"));
   roots.push(root);
   const bin = join(root, "bin");
@@ -29,9 +29,12 @@ esac
   writeFileSync(join(repo, ".git-workflow.json"), JSON.stringify({ repository: "example/project",
     baseBranch: "main", workflow: "ci.yml", requiredJobs: ["validate"],
     publicationHold: { active: hold, reason: "batch", releaseCondition: "owner release" } }));
-  git(["add", ".git-workflow.json"]);
-  git(["-c", "user.name=Synthetic", "-c", "user.email=synthetic@example.invalid",
-    "-c", "commit.gpgsign=false", "commit", "-m", "fixture"]);
+  if (remote) git(["remote", "add", "origin", "https://example.invalid/example/project.git"]);
+  if (commit) {
+    git(["add", ".git-workflow.json"]);
+    git(["-c", "user.name=Synthetic", "-c", "user.email=synthetic@example.invalid",
+      "-c", "commit.gpgsign=false", "commit", "-m", "fixture"]);
+  }
   const invoke = (mode: string) => spawnSync(process.execPath, [script, mode], {
     cwd: repo, encoding: "utf8", env: { ...process.env, PATH: `${bin}:${process.env.PATH}` },
   });
@@ -73,4 +76,30 @@ it("distinguishes missing policy/API errors from a normal absent PR", () => {
   expect(JSON.parse(failed.stderr).readiness).toBe("unknown");
   rmSync(join(repo, ".git-workflow.json"));
   expect(invoke("publish").status).toBe(2);
+});
+
+it("reports a fresh project without a remote or commits instead of failing", () => {
+  const { invoke } = workspace(false, { remote: false, commit: false });
+  const status = invoke("status");
+  expect(status.status).toBe(0);
+  const report = JSON.parse(status.stdout);
+  expect(report).toMatchObject({ head: "", repository: null, remotes: [], pr: null });
+  expect(report.publicationBlockers).toEqual(expect.arrayContaining(["no_commits", "no_remote",
+    "uncommitted_changes"]));
+  expect(invoke("publish").status).toBe(1);
+});
+
+it("reports a committed project without a remote and never calls gh", () => {
+  const { invoke } = workspace(false, { remote: false });
+  const status = invoke("status");
+  expect(status.status).toBe(0);
+  expect(JSON.parse(status.stdout).publicationBlockers).toEqual(["no_remote"]);
+});
+
+it("reports no commits once the remote exists", () => {
+  const { invoke } = workspace(false, { commit: false });
+  const status = invoke("status");
+  expect(status.status).toBe(0);
+  expect(JSON.parse(status.stdout)).toMatchObject({ head: "", repository: "example/project" });
+  expect(JSON.parse(status.stdout).publicationBlockers).toContain("no_commits");
 });

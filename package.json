@@ -9,7 +9,8 @@
     "test": "vitest run --maxWorkers=1",
     "git:status": "node scripts/git/workflow.mjs status",
     "git:ready:publish": "node scripts/git/workflow.mjs publish",
-    "git:ready:merge": "node scripts/git/workflow.mjs merge"
+    "git:ready:merge": "node scripts/git/workflow.mjs merge",
+    "check:sizes": "python3 templates/project/scripts/check_file_sizes.py --target-max 300 --hard-max 300"
   },
   "devDependencies": { "vitest": "4.1.12" }
 }

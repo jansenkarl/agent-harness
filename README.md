@@ -6,8 +6,8 @@ A portable, model-independent foundation for agentic coding workflows.
 
 - `global/PREFERENCES.md`: shared personal defaults for any project.
 - `adapters/`: thin OpenCode, Claude Code and Cline entry points.
-- `templates/project/`: current-state summary, local rules, Git policy, starter CI
-  workflow and a portable source-size check.
+- `templates/project/`: current-state summary, local rules, short roadmap, build-log
+  series, Git policy, starter CI workflow, and portable source-size and doc checks.
 - `scripts/git/`: read-only Git/GitHub status and readiness checks.
 - `skills/`: instruction-maintenance and code-review procedures with evaluation cases.
 - `test/`: synthetic policy, race-condition and disposable-repository CLI tests.

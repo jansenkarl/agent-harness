@@ -52,8 +52,17 @@ notes. Later updates should be reviewed diffs, not silently changing symlink tar
   limits and `--ext` list in the CI step. Without it the rule is advisory only.
 - **Products that span repositories:** record the boundary in `.clinerules` (see
   the template) and list cross-repository follow-ups in the project's roadmap.
-- **Build log:** adopting the template's `docs/BUILD_LOG.md` opts the project into
-  keeping one. Leave it out if the project records history elsewhere.
+- **Project memory (default):** every project keeps a short `docs/ROADMAP.md`, a
+  concise `.context.md`, and a build-log series starting at `docs/BUILD_LOG_I.md`
+  (1500 lines per file, Roman-numeral rollover, one dated entry per task). Copy
+  `templates/project/scripts/check_docs.py`; the starter CI runs it and fails a pull
+  request without a build-log entry. Set different caps with its options and record
+  them in `.clinerules`.
+- **Existing projects:** start `BUILD_LOG_I.md` with entries reconstructed from Git
+  and pull-request history, labelled as reconstructed. Move history out of an
+  overgrown roadmap into the log, and keep earlier logs (for example a
+  `ROADMAP_HISTORY.md` or `CHANGELOG.md`) as read-only archives named in the first
+  entry rather than rewriting them.
 
 ### CI runner
 

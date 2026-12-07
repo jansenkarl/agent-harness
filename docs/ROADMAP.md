@@ -1,5 +1,7 @@
 # Roadmap
 
+Short-term memory; history is in the active build log, [`BUILD_LOG_I.md`](BUILD_LOG_I.md).
+
 - [x] Curated global preferences and thin CLI adapters.
 - [x] Project-rule/current-state/Git-policy templates.
 - [x] Read-only Git status/readiness helpers and synthetic regression tests.
@@ -12,6 +14,8 @@
       (`templates/project/scripts/check_file_sizes.py`, also run on the harness).
 - [x] Exercise adoption in a fresh project and record improvements (RTFM Player
       Remote, 2026-12-01): local-only Git status, CI template, installation notes.
+- [x] Make project memory the default (2026-12-06): short roadmap, build-log series
+      capped at 1500 lines, `check_docs.py` in the starter CI.
 - [ ] Report how far a branch is behind `origin/<baseBranch>` in `git:status`.
 - [ ] Consider an installer or hooks only after observing repeated manual friction.
 

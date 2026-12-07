@@ -29,5 +29,11 @@
   production operations. Successful checks alone do not grant either permission.
 - Keep completion reports concise: outcome, validation, branch/commit/PR/CI state
   where applicable, and the next action or blocker. Explain when owner input is needed.
-- Keep current state concise and history in the project's evidence log. Do not
-  invent a mandatory build log for projects that have no such policy.
+- Default project memory: a short `docs/ROADMAP.md` (short-term memory: next work
+  and status) and a numbered build-log series, `docs/BUILD_LOG_I.md`, `_II`, ...
+  (long-term memory: every change, why, and how it was checked; 1500 lines per
+  file). Each task adds a dated entry before completion. Keep current state
+  concise in `.context.md`, and history out of it and the roadmap.
+- Follow a project's own names and caps where it records them. If a project has no
+  build log, say so and offer to adopt one; adoption is a reviewed change, not a
+  silent startup repair.

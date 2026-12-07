@@ -1,6 +1,6 @@
 # Harness repository rules
 
-- Read `.context.md` and `docs/GIT_WORKFLOW.md` after this file.
+- Read `.context.md`, `docs/ROADMAP.md` and `docs/GIT_WORKFLOW.md` after this file.
 - Keep changes portable and economical; reuse current modules before introducing
   frameworks or new dependencies. Keep each source module focused and below 300
   lines; if extraction is needed, split by responsibility, not arbitrary line count.
@@ -11,5 +11,10 @@
   allowed unless explicitly held; merging and deployment require owner direction.
 - Check `.git-workflow.json` and current context for holds before publishing.
 - For code changes run `npm run check:sizes` and `npm test`; for all edits inspect the diff and run
-  `git diff --check`. Record consequential decisions in `docs/CHANGELOG.md` and
-  replace stale current-state text rather than appending history to `.context.md`.
+  `git diff --check` and `npm run check:docs`.
+- Every task adds a dated entry to the active build log, currently
+  `docs/BUILD_LOG_I.md`, before completion: what changed and why, owner decisions,
+  validation, branch/commit/PR state and follow-ups. Logs are capped at 1500 lines;
+  start the next Roman numeral and update this file and `docs/ROADMAP.md` first.
+  CI fails a pull request without an entry. Replace stale current-state text rather
+  than appending history to `.context.md` or the roadmap.

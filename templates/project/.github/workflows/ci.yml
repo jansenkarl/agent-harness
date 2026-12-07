@@ -32,6 +32,13 @@ jobs:
           fetch-depth: 0
       - name: Source size rules
         run: python3 scripts/check_file_sizes.py
+      - name: Project memory (roadmap, context, build log)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 scripts/check_docs.py --require-log-change "origin/${{ github.base_ref }}"
+          else
+            python3 scripts/check_docs.py
+          fi
       - name: Whitespace errors
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then

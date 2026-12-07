@@ -1,6 +1,7 @@
 # Project rules — customize before adoption
 
-- Read `.context.md`, then `docs/GIT_WORKFLOW.md` at task startup.
+- Read `.context.md`, then `docs/ROADMAP.md`, at task startup; read
+  `docs/GIT_WORKFLOW.md` for branching, committing, publishing or merging.
 - Record this project's architecture boundaries, source-size policy and validation
   commands here. Distinguish advisory targets from executable checks
   (`scripts/check_file_sizes.py` makes the size rule executable).
@@ -10,5 +11,15 @@
   modes. Run the project's documented checks before reporting completion.
 - Use the shared Git lifecycle; respect explicit publication holds and require
   owner instruction for merge and separate authorization for production operations.
-- Put detailed outcomes in `docs/BUILD_LOG.md`; keep `.context.md` current state.
+- Project memory has three parts. `.context.md` is current state; `docs/ROADMAP.md`
+  is short-term memory (next work and status, kept short); the active build log,
+  currently `docs/BUILD_LOG_I.md`, is long-term memory (every change and why).
+- Every task adds a dated entry to the active build log before completion: what
+  changed and why, owner decisions, validation actually run, branch/commit/PR state
+  and follow-ups. Merges and releases are recorded in later entries.
+- Build-log files are capped at 1500 lines. Before an entry would pass the cap,
+  start the next Roman-numeral log and update the active-log references here and in
+  `docs/ROADMAP.md`.
+- Keep history out of `.context.md` and the roadmap. Run `python3 scripts/check_docs.py`
+  after editing them; CI also fails a pull request that adds no build-log entry.
 - Do not place secrets or private customer information in instructions or logs.

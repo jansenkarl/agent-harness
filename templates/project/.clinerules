@@ -7,6 +7,11 @@
   (`scripts/check_file_sizes.py` makes the size rule executable).
 - If the product spans repositories, name the other repository and what it owns,
   and state that a task here never edits it; record needs there as follow-ups.
+- Before any change to what users see or touch (layout, color, typography,
+  buttons, controls, wording, motion), read `docs/STYLE_GUIDE.md` and follow it.
+  If the change needs something the guide does not cover, or the owner states a new
+  preference, update the guide in the same change and say so in the build-log entry.
+  Do not add deviations from the guide without owner approval.
 - Keep changes scoped; preserve unrelated edits; test relevant behavior and failure
   modes. Run the project's documented checks before reporting completion.
 - Use the shared Git lifecycle; respect explicit publication holds and require

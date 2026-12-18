@@ -58,6 +58,13 @@ notes. Later updates should be reviewed diffs, not silently changing symlink tar
   `templates/project/scripts/check_docs.py`; the starter CI runs it and fails a pull
   request without a build-log entry. Set different caps with its options and record
   them in `.clinerules`.
+- **Style guide (default):** every project with a user interface keeps
+  `docs/STYLE_GUIDE.md`, the owner's look-and-feel preferences, and the template
+  `.clinerules` requires reading it before any visible change. Fill it in with the
+  owner at adoption (before the first UI work), not after screens exist. In an
+  existing project, write it from what the code already does, name the files that
+  implement it (tokens, theme, shared components), and list known deviations. A
+  project without a user interface keeps a one-line guide that says so.
 - **Existing projects:** start `BUILD_LOG_I.md` with entries reconstructed from Git
   and pull-request history, labelled as reconstructed. Move history out of an
   overgrown roadmap into the log, and keep earlier logs (for example a

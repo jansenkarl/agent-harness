@@ -34,6 +34,9 @@
   (long-term memory: every change, why, and how it was checked; 1500 lines per
   file). Each task adds a dated entry before completion. Keep current state
   concise in `.context.md`, and history out of it and the roadmap.
+- Default UI/UX memory: `docs/STYLE_GUIDE.md` records the owner's preferences for
+  look and feel (color, typography, layout, buttons and controls, wording). Read it
+  before any visible change; record new preferences there in the same change.
 - Follow a project's own names and caps where it records them. If a project has no
-  build log, say so and offer to adopt one; adoption is a reviewed change, not a
-  silent startup repair.
+  build log, or a project with a user interface has no style guide, say so and
+  offer to adopt one; adoption is a reviewed change, not a silent startup repair.

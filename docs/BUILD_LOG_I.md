@@ -114,3 +114,27 @@ Rules: `.clinerules`. Cap: 1500 lines, then `BUILD_LOG_II.md`.
 - Validation: see the pull request; new `test/docCheck.test.ts` covers passing,
   missing log, log over cap, roadmap and context caps, numeral ordering and stale
   pointers, and the required entry against a Git base.
+
+## 2026-12-18 - UI/UX style guide in the project template
+
+- Owner request: every project needs `docs/STYLE_GUIDE.md`, the owner's look-and-feel
+  preferences (buttons, color palette, typography and so on), consulted before any
+  UI/UX change so each request stays consistent with the last. A project adopted
+  from the harness had none until the owner asked; the harness never mentioned one.
+- Patterned on the owner's existing guides (a concise operator-UX guide and a
+  token-table console guide), not copied: the template holds prompts only.
+- New `templates/project/docs/STYLE_GUIDE.md`: source-of-truth files, principles,
+  color tokens (light/dark), typography, layout and spacing, button roles, forms
+  and feedback, icons and motion, accessibility and review, known deviations.
+- Rule added to `templates/project/.clinerules` (read before any visible change;
+  extend the guide in the same change; no deviations without approval) and a pointer
+  in `templates/project/.context.md`. `global/PREFERENCES.md`, `adapters/AGENTS.md`
+  and `adapters/cline.md` name it; a UI project without a guide is told and offered
+  adoption. `docs/INSTALLATION.md` covers filling it in at adoption and writing one
+  for an existing project. README and roadmap updated.
+- Not enforced by `check_docs.py`: projects without a UI make presence a poor check.
+- Follow-up for the owner: the installed `~/.claude/CLAUDE.md` (and other tools'
+  global copies) mirror `global/PREFERENCES.md` and need the reviewed update.
+- Validation (local): `npm test` 49 passed; `npm run check:sizes` 0 over limits;
+  `npm run check:docs` passed (139/1500 lines); `git diff --check` clean. Hosted CI:
+  see the pull request.

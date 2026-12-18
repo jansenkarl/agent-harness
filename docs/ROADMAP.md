@@ -16,6 +16,8 @@ Short-term memory; history is in the active build log, [`BUILD_LOG_I.md`](BUILD_
       Remote, 2026-12-01): local-only Git status, CI template, installation notes.
 - [x] Make project memory the default (2026-12-06): short roadmap, build-log series
       capped at 1500 lines, `check_docs.py` in the starter CI.
+- [x] Make a UI/UX style guide part of the project template (2026-12-18):
+      `templates/project/docs/STYLE_GUIDE.md`, read before any visible change.
 - [ ] Report how far a branch is behind `origin/<baseBranch>` in `git:status`.
 - [ ] Consider an installer or hooks only after observing repeated manual friction.
 
